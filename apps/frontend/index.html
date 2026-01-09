@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wizard Rechner</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Wizard Rechner</h1>
+        <p>Schritt für Schritt zur Berechnung und Speicherung.</p>
+      </header>
+
+      <section class="wizard" aria-live="polite">
+        <div class="wizard__steps">
+          <button class="wizard__step" data-step="0" aria-current="step">1</button>
+          <button class="wizard__step" data-step="1">2</button>
+          <button class="wizard__step" data-step="2">3</button>
+        </div>
+
+        <form class="wizard__panel" data-panel="0">
+          <h2>Schritt 1: Werte eingeben</h2>
+          <label>
+            Zahl A
+            <input name="valueA" type="number" step="any" required />
+          </label>
+          <label>
+            Zahl B
+            <input name="valueB" type="number" step="any" required />
+          </label>
+        </form>
+
+        <form class="wizard__panel" data-panel="1" hidden>
+          <h2>Schritt 2: Operation wählen</h2>
+          <div class="options">
+            <label><input type="radio" name="operation" value="add" checked /> Addieren</label>
+            <label><input type="radio" name="operation" value="subtract" /> Subtrahieren</label>
+            <label><input type="radio" name="operation" value="multiply" /> Multiplizieren</label>
+            <label><input type="radio" name="operation" value="divide" /> Dividieren</label>
+          </div>
+        </form>
+
+        <section class="wizard__panel" data-panel="2" hidden>
+          <h2>Schritt 3: Ergebnis prüfen</h2>
+          <div class="summary">
+            <p><strong>Zahl A:</strong> <span data-summary="a"></span></p>
+            <p><strong>Zahl B:</strong> <span data-summary="b"></span></p>
+            <p><strong>Operation:</strong> <span data-summary="operation"></span></p>
+          </div>
+          <div class="result">
+            <p><strong>Ergebnis:</strong> <span data-summary="result">–</span></p>
+            <p class="result__status" data-status></p>
+          </div>
+          <button type="button" class="button button--primary" data-action="calculate">Berechnen &amp; Speichern</button>
+          <div class="history">
+            <h3>Gespeicherte Berechnungen</h3>
+            <ul data-history></ul>
+          </div>
+        </section>
+
+        <footer class="wizard__footer">
+          <button type="button" class="button" data-action="prev">Zurück</button>
+          <button type="button" class="button button--primary" data-action="next">Weiter</button>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
