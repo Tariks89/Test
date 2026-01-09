@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background-color: #f5f7fb;
+  color: #1f2a44;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.app__header {
+  margin-bottom: 2rem;
+}
+
+.wizard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(31, 42, 68, 0.08);
+}
+
+.wizard__steps {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.wizard__step {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid #d2d8e6;
+  background: #fff;
+  font-weight: 700;
+  color: #53607a;
+}
+
+.wizard__step[aria-current="step"] {
+  border-color: #2d6cdf;
+  color: #2d6cdf;
+}
+
+.wizard__panel {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+input[type="number"] {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #c8d0e2;
+}
+
+.options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.button {
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid #c8d0e2;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.button--primary {
+  background: #2d6cdf;
+  color: #fff;
+  border-color: #2d6cdf;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wizard__footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary,
+.result,
+.history {
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f5f7fb;
+}
+
+.result__status {
+  margin-top: 0.5rem;
+}
+
+.result__status.error {
+  color: #d33c3c;
+}
+
+.history ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
